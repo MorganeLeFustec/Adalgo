@@ -1,5 +1,5 @@
 import {expect, test} from "vitest";
-import {chocolatine} from "./1-chocolatine";
+import { chocolatine } from "./6-chocolatine";
 
 test("replaces a simple occurrence", () => {
     expect(chocolatine("pain au chocolat")).toBe("chocolatine");
