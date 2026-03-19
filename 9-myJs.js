@@ -14,13 +14,13 @@ export const myIncludes = (array, searchElement) => {
     let count = 0
     for (let i = 0; i< array.length; i++) {
         if (array[i]===searchElement){
-            return "true";
+            return true;
         } else {
             count ++;
         }
     };
     if (count == array.length){
-        return "false"
+        return false
     }
 };
 
@@ -72,9 +72,9 @@ export const myStartsWith = (str,search) => {
         }
     }
     if (count == search.length){
-        return "true"
+        return true
     } else {
-        return "false"
+        return false
     }
 };
 
@@ -113,18 +113,20 @@ export const myRepeat = (str, number) => {
  *      myJoin(['hello', 'world'], ' '); // returns 'hello world'
  */
 export const myJoin = (array, separator) => {
-    let tab = []
+    let str = ""
     for (let i = 0; i < array.length; i++){
-        if (!array[i]==array.length){
-            tab.push(array[i])
-            tab.push(separator)
+        if (i < array.length - 1){
+            str = str + array[i]
+            str = str + separator
         } else {
-            tab.push(array[i])
+            str = str + array[i]
         }
     }
-    return tab
+    return str
 };
 
+console.log(myJoin(["a", "b", "c"], "-"))
+console.log(myJoin(['hello', 'world'], ' '))
 
 /**
  * This function re-implements the behavior of Object.keys()
@@ -157,13 +159,9 @@ export const myObjectKeys = (obj) => {
  *      // returns [['a', 1], ['b', 2]]
  */
 export const myObjectEntries = (obj) => {
-    let tab = []
     let tab2 = []
     for (const property in obj){
-        tab.push(property)
-        tab.push(obj[property])
+        tab2.push([property, obj[property]])
     }
-    return ``
+    return tab2
 };
-
-console.log(myObjectEntries({a: 1, b: 2}));
